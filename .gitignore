@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+
+# Excel Dateien (enthalten Nutzerdaten)
+*.xlsx
+~$*.xlsx
+
+# Screenshots (optional, grosse Dateien)
+*.jpg
+
+# IDE
+.vscode/
+.idea/
