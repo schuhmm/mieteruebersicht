@@ -193,16 +193,19 @@ def api_wohnungen():
                     if latest_bis:
                         nv = folgetag(latest_bis).strftime("%d.%m.%Y")
                 if not nv:
-                    fallback = (
-                        (akt or {}).get("Nächste Verfügbarkeit", "")
-                        or (akt or {}).get("Bis", "")
-                    )
-                    if fallback:
-                        fallback_dt = parse_date(fallback)
-                        if fallback_dt:
-                            nv = folgetag(fallback_dt).strftime("%d.%m.%Y")
-                        else:
-                            nv = fallback
+                    # "Nächste Verfügbarkeit" direkt übernehmen (bereits korrektes Datum)
+                    nv_direkt = (akt or {}).get("Nächste Verfügbarkeit", "").strip()
+                    if nv_direkt and nv_direkt != "-":
+                        nv = nv_direkt
+                    else:
+                        # Nur bei "Bis" den Folgetag berechnen
+                        bis_fallback = (akt or {}).get("Bis", "").strip()
+                        if bis_fallback:
+                            bis_dt = parse_date(bis_fallback)
+                            if bis_dt:
+                                nv = folgetag(bis_dt).strftime("%d.%m.%Y")
+                            else:
+                                nv = bis_fallback
 
                 ist_nebenraum = any(
                     kw in einheit_name.lower() for kw in NEBENRAUM_KEYWORDS
