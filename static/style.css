@@ -191,6 +191,85 @@ body {
     color: #6b7280;
 }
 
+/* ── Nächste Miete ─────────────────────────────────── */
+.naechste-miete {
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-top: 1px dashed #e9ecef;
+}
+
+.naechste-miete-dringend {
+    color: #b91c1c;
+    background: #fef2f2;
+    border-top-color: #fca5a5;
+}
+
+.naechste-miete-bald {
+    color: #a16207;
+    background: #fefce8;
+    border-top-color: #fde68a;
+}
+
+.naechste-miete-normal {
+    color: #374151;
+    background: transparent;
+}
+
+.naechste-miete-kompakt-dringend {
+    color: #b91c1c !important;
+    font-weight: 600 !important;
+}
+
+.naechste-miete-kompakt-bald {
+    color: #a16207 !important;
+    font-weight: 600 !important;
+}
+
+/* ── Miete gezahlt? ────────────────────────────────── */
+.miete-gezahlt {
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-top: 1px dashed #e9ecef;
+    cursor: pointer;
+    user-select: none;
+}
+
+.miete-gezahlt:hover {
+    filter: brightness(0.96);
+}
+
+.miete-gezahlt-faellig {
+    color: #b91c1c;
+    background: #fef2f2;
+    border-top-color: #fca5a5;
+}
+
+.miete-gezahlt-bezahlt {
+    color: #9ca3af;
+    background: #f3f4f6;
+}
+
+.miete-gezahlt-offen {
+    color: #6b7280;
+}
+
+.miete-gezahlt-neben-faellig {
+    color: #b91c1c !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+}
+
+.miete-gezahlt-neben-bezahlt {
+    color: #9ca3af !important;
+    cursor: pointer;
+}
+
+.miete-gezahlt-neben-offen {
+    cursor: pointer;
+}
+
 /* ── Nebenräume (Keller, Schuppen) ────────────────── */
 .nebenraum-section {
     border-top: 1px solid #e9ecef;

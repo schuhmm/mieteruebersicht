@@ -156,7 +156,7 @@ def api_wohnungen():
                 elif phase == "dauerhaft":
                     einheiten_map[einheit]["aktuell"] = e
 
-            NEBENRAUM_KEYWORDS = ("keller", "schuppen", "lager", "garage", "abstellraum")
+            NEBENRAUM_KEYWORDS = ("keller", "schuppen", "lager", "garage", "abstellraum", "stellplatz")
 
             einheiten_list = []
             counts = {"aktuell": 0, "zukuenftig": 0, "frei": 0}

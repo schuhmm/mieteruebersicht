@@ -95,6 +95,180 @@ function freiAbDringlichkeit(datumStr) {
     return "entspannt";
 }
 
+function parseDeutschesDatum(str) {
+    if (!str) return null;
+    const MONATE = {januar:0,februar:1,'märz':2,april:3,mai:4,juni:5,juli:6,august:7,september:8,oktober:9,november:10,dezember:11};
+    const keys = Object.keys(MONATE).join("|");
+    const m = str.toLowerCase().match(new RegExp(`(\\d{1,2})\\.?\\s*(${keys})`));
+    if (!m) return null;
+    const day = parseInt(m[1]);
+    const month = MONATE[m[2]];
+    const heute0 = new Date(); heute0.setHours(0,0,0,0);
+    let datum = new Date(heute0.getFullYear(), month, day);
+    // Wenn das Datum mehr als 30 Tage in der Vergangenheit liegt → nächstes Jahr
+    if (datum < heute0 && (heute0 - datum) > 30 * 86400000) {
+        datum = new Date(heute0.getFullYear() + 1, month, day);
+    }
+    return datum;
+}
+
+function naechsteMieteDatumHtml(datumStr, kompakt = false) {
+    if (!datumStr) return "";
+    const isoMatch = datumStr.match(/(\d{4})-(\d{2})-(\d{2})/);
+    let datum = isoMatch
+        ? new Date(+isoMatch[1], +isoMatch[2] - 1, +isoMatch[3])
+        : parseDatum(datumStr);
+    if (!datum) return "";
+
+    const heuteMitternacht = new Date();
+    heuteMitternacht.setHours(0, 0, 0, 0);
+    const diffTage = Math.round((datum - heuteMitternacht) / (1000 * 60 * 60 * 24));
+    const datumFormatted = datum.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
+
+    let cssClass, icon;
+    if (diffTage <= 0)      { cssClass = "dringend"; icon = "bi-exclamation-triangle-fill"; }
+    else if (diffTage <= 5) { cssClass = "bald";     icon = "bi-calendar-event"; }
+    else                    { cssClass = "normal";   icon = "bi-calendar-check"; }
+
+    if (kompakt) {
+        return `<div class="nebenraum-detail naechste-miete-kompakt naechste-miete-kompakt-${cssClass}"><i class="bi ${icon}"></i> Nächste Miete: ${datumFormatted}</div>`;
+    }
+    return `<div class="naechste-miete naechste-miete-${cssClass}"><i class="bi ${icon}"></i> Nächste Miete: ${datumFormatted}</div>`;
+}
+
+function naechsteMieteHtml(mietzahlungStr, kompakt = false) {
+    if (!mietzahlungStr) return "";
+    const match = mietzahlungStr.match(/(\d{1,2})/);
+    if (!match) return "";
+    const tag = parseInt(match[1]);
+    if (tag < 1 || tag > 31) return "";
+
+    const heute = new Date();
+    const heuteMitternacht = new Date(heute.getFullYear(), heute.getMonth(), heute.getDate());
+    let datum = new Date(heute.getFullYear(), heute.getMonth(), tag);
+    if (heute.getDate() > tag) {
+        datum = new Date(heute.getFullYear(), heute.getMonth() + 1, tag);
+    }
+
+    const diffTage = Math.round((datum - heuteMitternacht) / (1000 * 60 * 60 * 24));
+    const datumStr = datum.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
+
+    let cssClass, icon;
+    if (diffTage <= 0) {
+        cssClass = "dringend"; icon = "bi-exclamation-triangle-fill";
+    } else if (diffTage <= 5) {
+        cssClass = "bald"; icon = "bi-calendar-event";
+    } else {
+        cssClass = "normal"; icon = "bi-calendar-check";
+    }
+
+    if (kompakt) {
+        return `<div class="nebenraum-detail naechste-miete-kompakt naechste-miete-kompakt-${cssClass}"><i class="bi ${icon}"></i> Nächste Miete: ${datumStr}</div>`;
+    }
+    return `<div class="naechste-miete naechste-miete-${cssClass}"><i class="bi ${icon}"></i> Nächste Miete: ${datumStr}</div>`;
+}
+
+function mieteGezahltHtml(wohnung, einheit, mietzahlungStr) {
+    if (!mietzahlungStr) return "";
+    const str = mietzahlungStr.toLowerCase();
+    const isMonatlich = str.includes("monatlich");
+    // Tageszahl erkennen: \b1-31\b (nicht Teil größerer Zahlen)
+    const tagMatch = mietzahlungStr.match(/\b(\d{1,2})\b/);
+    const tagNum = tagMatch ? parseInt(tagMatch[1]) : null;
+    const tag = (tagNum && tagNum >= 1 && tagNum <= 31) ? tagNum : (isMonatlich ? 1 : null);
+    if (!tag) return ""; // kein monatliches Mietverhältnis
+
+    const heute = new Date();
+    const monatKey = `${heute.getFullYear()}-${String(heute.getMonth() + 1).padStart(2, '0')}`;
+    const storageKey = `miete_gezahlt|${wohnung}|${einheit}|${monatKey}`;
+    const gezahlt = localStorage.getItem(storageKey) === "1";
+
+    const faelligDatum = new Date(heute.getFullYear(), heute.getMonth(), tag);
+    const heuteMitternacht = new Date(heute.getFullYear(), heute.getMonth(), heute.getDate());
+    const faellig = heuteMitternacht >= faelligDatum;
+
+    let cssClass, icon;
+    if (gezahlt)       { cssClass = "bezahlt"; icon = "bi-check-square-fill"; }
+    else if (faellig)  { cssClass = "faellig"; icon = "bi-exclamation-square"; }
+    else               { cssClass = "offen";   icon = "bi-square"; }
+
+    return `<div class="miete-gezahlt miete-gezahlt-${cssClass}"
+                 data-storage-key="${escapeHtml(storageKey)}"
+                 onclick="toggleMieteGezahlt(this)">
+                <i class="bi ${icon}"></i> Miete gezahlt?
+            </div>`;
+}
+
+function mieteGezahltDatumHtml(wohnung, einheit, datumStr) {
+    if (!datumStr) return "";
+    const isoMatch = datumStr.match(/(\d{4})-(\d{2})-(\d{2})/);
+    let faelligDatum = isoMatch
+        ? new Date(+isoMatch[1], +isoMatch[2] - 1, +isoMatch[3])
+        : parseDatum(datumStr);
+    if (!faelligDatum) return "";
+
+    const heute = new Date();
+    const monatKey = `${heute.getFullYear()}-${String(heute.getMonth() + 1).padStart(2, '0')}`;
+    const storageKey = `miete_gezahlt|${wohnung}|${einheit}|${monatKey}`;
+    const gezahlt = localStorage.getItem(storageKey) === "1";
+    const heuteMitternacht = new Date(heute.getFullYear(), heute.getMonth(), heute.getDate());
+    faelligDatum.setHours(0, 0, 0, 0);
+    const faellig = heuteMitternacht >= faelligDatum;
+
+    let cssClass, icon;
+    if (gezahlt)       { cssClass = "bezahlt"; icon = "bi-check-square-fill"; }
+    else if (faellig)  { cssClass = "faellig"; icon = "bi-exclamation-square"; }
+    else               { cssClass = "offen";   icon = "bi-square"; }
+
+    return `<div class="nebenraum-detail miete-gezahlt-neben miete-gezahlt-neben-${cssClass}"
+                 data-storage-key="${escapeHtml(storageKey)}"
+                 onclick="event.stopPropagation(); toggleMieteGezahlt(this)">
+                <i class="bi ${icon}"></i> Miete gezahlt?
+            </div>`;
+}
+
+function mieteGezahltHalbjahrHtml(wohnung, einheit, mietzahlungStr = "") {
+    const heute = new Date();
+    const heute0 = new Date(heute.getFullYear(), heute.getMonth(), heute.getDate());
+
+    // Konkretes Datum aus Mietzahlung parsen (z.B. "nächste Miete: 1. Juni")
+    const spezifischesDatum = parseDeutschesDatum(mietzahlungStr);
+    let faelligDatum, storageKey;
+
+    if (spezifischesDatum) {
+        faelligDatum = spezifischesDatum;
+        const dk = `${faelligDatum.getFullYear()}-${String(faelligDatum.getMonth() + 1).padStart(2, '0')}`;
+        storageKey = `miete_gezahlt|${wohnung}|${einheit}|${dk}`;
+    } else {
+        // Fallback: Halbjahres-Schlüssel (H1 = Jan–Jun, H2 = Jul–Dez)
+        const halbjahr = heute.getMonth() < 6 ? "H1" : "H2";
+        storageKey = `miete_gezahlt|${wohnung}|${einheit}|${heute.getFullYear()}-${halbjahr}`;
+        faelligDatum = new Date(heute.getFullYear(), heute.getMonth() < 6 ? 0 : 6, 1);
+    }
+
+    const gezahlt = localStorage.getItem(storageKey) === "1";
+    faelligDatum.setHours(0, 0, 0, 0);
+    const faellig = heute0 >= faelligDatum;
+
+    let cssClass, icon;
+    if (gezahlt)       { cssClass = "bezahlt"; icon = "bi-check-square-fill"; }
+    else if (faellig)  { cssClass = "faellig"; icon = "bi-exclamation-square"; }
+    else               { cssClass = "offen";   icon = "bi-square"; }
+
+    return `<div class="nebenraum-detail miete-gezahlt-neben miete-gezahlt-neben-${cssClass}"
+                 data-storage-key="${escapeHtml(storageKey)}"
+                 onclick="event.stopPropagation(); toggleMieteGezahlt(this)">
+                <i class="bi ${icon}"></i> Miete gezahlt? (Halbjahr)
+            </div>`;
+}
+
+function toggleMieteGezahlt(el) {
+    const storageKey = el.dataset.storageKey;
+    const current = localStorage.getItem(storageKey) === "1";
+    localStorage.setItem(storageKey, current ? "0" : "1");
+    showDashboard();
+}
+
 function statusBorder(einheit) {
     if (einheit.status === "frei") return "border-start-frei";
     if (einheit.zukuenftig && einheit.zukuenftig.length > 0) return "border-start-zukuenftig";
@@ -211,6 +385,8 @@ async function showDashboard() {
                                 ${isDauerhaft && akt.von ? "seit " + escapeHtml(akt.von) : ""}
                             </div>
                             ${akt.miete ? '<div class="mieter-miete">' + escapeHtml(akt.miete) + ' EUR/Monat' + (akt.mietzahlung ? ' <span class="mietzahlung-info">(' + escapeHtml(akt.mietzahlung) + ')</span>' : '') + '</div>' : ""}
+                            ${naechsteMieteHtml(akt.mietzahlung)}
+                            ${mieteGezahltHtml(w.name, e.name, akt.mietzahlung)}
                         </div>`;
                 } else if (e.status === "frei") {
                     const freiName = akt ? akt.mieter : "";
@@ -309,17 +485,37 @@ async function showDashboard() {
                     const akt = e.aktuell;
                     const zukList = e.zukuenftig || [];
                     const aktDataJson = akt ? JSON.stringify(akt._data).replace(/'/g, "&#39;").replace(/"/g, "&quot;") : "";
-                    const kautionBis = akt && akt._data ? (akt._data["Kaution zahlbar bis"] || "") : "";
+                    const d = akt && akt._data ? akt._data : {};
+                    const kautionBis       = d["Kaution zahlbar bis"] || "";
+                    const mieteAlt         = d["Miete"] || "";
+                    const kuendigungBis    = d["Kündigung bis "] || d["Kündigung bis"] || "";
+                    const naechsteMieteBis = d["nächste Miete bis "] || d["nächste Miete bis"] || "";
 
                     // Aktuelle Mieter-Details
                     let nebenraumDetails = "";
                     if (akt && akt.mieter) {
-                        nebenraumDetails += `<div class="nebenraum-detail">${escapeHtml(akt.mieter)}${akt.miete ? ' &middot; ' + escapeHtml(akt.miete) + ' EUR' : ''}</div>`;
+                        const mieteAnzeige = akt.miete || mieteAlt;
+                        nebenraumDetails += `<div class="nebenraum-detail">${escapeHtml(akt.mieter)}${mieteAnzeige ? ' &middot; ' + escapeHtml(mieteAnzeige) : ''}</div>`;
                         if (akt.von || akt.bis) {
                             nebenraumDetails += `<div class="nebenraum-detail"><i class="bi bi-calendar3"></i> ${akt.von ? escapeHtml(akt.von) : '?'} – ${akt.bis ? escapeHtml(akt.bis) : '?'}</div>`;
                         }
                         if (akt.mietzahlung) {
                             nebenraumDetails += `<div class="nebenraum-detail"><i class="bi bi-credit-card"></i> ${escapeHtml(akt.mietzahlung)}</div>`;
+                        }
+                        if (kuendigungBis) {
+                            nebenraumDetails += `<div class="nebenraum-detail"><i class="bi bi-calendar-x"></i> Kündigung bis ${escapeHtml(kuendigungBis)}</div>`;
+                        }
+                        if (naechsteMieteBis) {
+                            nebenraumDetails += naechsteMieteDatumHtml(naechsteMieteBis, true);
+                            nebenraumDetails += mieteGezahltDatumHtml(w.name, e.name, naechsteMieteBis);
+                        } else {
+                            // Datum aus Mietzahlung-Feld parsen (z.B. "nächste Miete: 1. Juni")
+                            const parsedDatum = parseDeutschesDatum(akt.mietzahlung);
+                            if (parsedDatum) {
+                                const iso = `${parsedDatum.getFullYear()}-${String(parsedDatum.getMonth() + 1).padStart(2, '0')}-${String(parsedDatum.getDate()).padStart(2, '0')}`;
+                                nebenraumDetails += naechsteMieteDatumHtml(iso, true);
+                            }
+                            nebenraumDetails += mieteGezahltHalbjahrHtml(w.name, e.name, akt.mietzahlung);
                         }
                         if (kautionBis) {
                             nebenraumDetails += `<div class="nebenraum-detail"><i class="bi bi-shield-check"></i> Kaution bis ${escapeHtml(kautionBis)}</div>`;
