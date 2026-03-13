@@ -270,6 +270,26 @@ body {
     cursor: pointer;
 }
 
+/* ── Mieterwechsel-Banner ────────────────────────── */
+.mieterwechsel-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.85rem;
+    background: #fef2f2;
+    color: #b91c1c;
+    border-top: 2px solid #ef4444;
+    border-bottom: 2px solid #ef4444;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+}
+
+.mieterwechsel-banner i {
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
 /* ── Nebenräume (Keller, Schuppen) ────────────────── */
 .nebenraum-section {
     border-top: 1px solid #e9ecef;

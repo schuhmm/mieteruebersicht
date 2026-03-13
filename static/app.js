@@ -262,6 +262,21 @@ function mieteGezahltHalbjahrHtml(wohnung, einheit, mietzahlungStr = "") {
             </div>`;
 }
 
+function mieterwechselBannerHtml(bisStr) {
+    if (!bisStr) return "";
+    const datum = parseDatum(bisStr);
+    if (!datum) return "";
+    const heute = new Date();
+    // Nur anzeigen, wenn das Bis-Datum im aktuellen Kalendermonat liegt
+    if (datum.getFullYear() !== heute.getFullYear() || datum.getMonth() !== heute.getMonth()) return "";
+    const datumFormatted = datum.toLocaleDateString("de-DE", { day: "2-digit", month: "long", year: "numeric" });
+    return `
+        <div class="mieterwechsel-banner">
+            <i class="bi bi-arrow-left-right"></i>
+            <span>Mieterwechsel — Mietzeit endet: <strong>${datumFormatted}</strong></span>
+        </div>`;
+}
+
 function toggleMieteGezahlt(el) {
     const storageKey = el.dataset.storageKey;
     const current = localStorage.getItem(storageKey) === "1";
@@ -408,6 +423,15 @@ async function showDashboard() {
                         </div>`;
                 }
 
+                // Mieterwechsel-Banner (letzter Monat der Mietzeit)
+                let mieterwechselBanner = "";
+                if (akt && e.status === "belegt") {
+                    const phaseLower = (akt.phase || "").trim().toLowerCase();
+                    if (phaseLower !== "dauerhaft") {
+                        mieterwechselBanner = mieterwechselBannerHtml(akt.bis);
+                    }
+                }
+
                 // Zukünftige Mieter (mehrere möglich)
                 let zukBlock = "";
                 for (const zuk of zukList) {
@@ -463,6 +487,7 @@ async function showDashboard() {
                                 ${statusBadge(e.status)}
                             </div>
                             ${aktBlock}
+                            ${mieterwechselBanner}
                             ${zukBlock}
                             ${!aktBlock && !zukBlock ? '<div class="text-muted small p-2">Keine Daten</div>' : ""}
                             ${freiAbBlock}
