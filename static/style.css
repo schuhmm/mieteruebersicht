@@ -1,7 +1,168 @@
+/* ══════════════════════════════════════════════════════════
+   CSS Custom Properties (Light + Dark Mode)
+   ══════════════════════════════════════════════════════════ */
+
+:root {
+    --bg-body: #f5f7fa;
+    --bg-card: #fff;
+    --bg-card-alt: #f8f9fb;
+    --bg-section: #f8f9fa;
+    --bg-nebenraum: #fafbfc;
+    --text-primary: #212529;
+    --text-secondary: #6b7280;
+    --text-muted: #9ca3af;
+    --border-color: #e9ecef;
+    --border-light: #f0f0f0;
+    --shadow-sm: rgba(0, 0, 0, 0.06);
+    --shadow-md: rgba(0, 0, 0, 0.08);
+    --table-header-bg: #f0f2f5;
+    --table-header-color: #495057;
+    --navbar-bg: #0d6efd;
+    --input-bg: #fff;
+    --input-border: #dee2e6;
+    --input-color: #212529;
+    --filter-bar-bg: #fff;
+}
+
+[data-theme="dark"] {
+    --bg-body: #1a1d23;
+    --bg-card: #23272e;
+    --bg-card-alt: #2a2f38;
+    --bg-section: #20242b;
+    --bg-nebenraum: #1e222a;
+    --text-primary: #e4e6ea;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+    --border-color: #363b44;
+    --border-light: #2e333c;
+    --shadow-sm: rgba(0, 0, 0, 0.2);
+    --shadow-md: rgba(0, 0, 0, 0.3);
+    --table-header-bg: #2a2f38;
+    --table-header-color: #c9cdd3;
+    --navbar-bg: #1e3a5f;
+    --input-bg: #2a2f38;
+    --input-border: #404650;
+    --input-color: #e4e6ea;
+    --filter-bar-bg: #23272e;
+}
+
 /* ── Allgemein ─────────────────────────────────────── */
 body {
-    background-color: #f5f7fa;
+    background-color: var(--bg-body);
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--text-primary);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Dark mode overrides for Bootstrap components */
+[data-theme="dark"] .navbar-dark.bg-primary,
+[data-theme="dark"] .navbar.bg-primary {
+    background-color: var(--navbar-bg) !important;
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+    background-color: var(--input-bg);
+    border-color: var(--input-border);
+    color: var(--input-color);
+}
+
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+    background-color: var(--input-bg);
+    color: var(--input-color);
+    border-color: #4d8fcc;
+}
+
+[data-theme="dark"] .modal-content {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .modal-header {
+    border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .modal-footer {
+    border-top-color: var(--border-color);
+}
+
+[data-theme="dark"] .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+[data-theme="dark"] .alert-danger {
+    background-color: #3b1f1f;
+    color: #f8a0a0;
+    border-color: #5a2d2d;
+}
+
+[data-theme="dark"] .alert-info {
+    background-color: #1f2f3b;
+    color: #a0d0f8;
+    border-color: #2d3f5a;
+}
+
+[data-theme="dark"] .text-muted {
+    color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .breadcrumb-item a {
+    color: #6ea8fe;
+}
+
+[data-theme="dark"] .breadcrumb-item.active {
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .toast {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .toast-header {
+    background-color: var(--bg-card-alt);
+    color: var(--text-primary);
+    border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .btn-outline-secondary {
+    color: var(--text-secondary);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .btn-outline-secondary:hover {
+    background-color: var(--bg-card-alt);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .btn-outline-danger {
+    color: #f87171;
+    border-color: #7f1d1d;
+}
+
+[data-theme="dark"] .btn-outline-primary {
+    color: #6ea8fe;
+    border-color: #3b6fad;
+}
+
+[data-theme="dark"] .btn-outline-warning {
+    color: #fbbf24;
+    border-color: #92400e;
+}
+
+[data-theme="dark"] .dropdown-menu {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .dropdown-item {
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .dropdown-item:hover {
+    background-color: var(--bg-card-alt);
 }
 
 /* ── Zusammenfassungs-Karten oben ─────────────────── */
@@ -9,7 +170,7 @@ body {
     border-radius: 12px;
     padding: 1.25rem;
     text-align: center;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 2px 8px var(--shadow-sm);
 }
 
 .summary-number {
@@ -26,9 +187,9 @@ body {
 }
 
 .summary-gesamt {
-    background: #fff;
-    color: #212529;
-    border: 1px solid #dee2e6;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
 }
 
 .summary-belegt {
@@ -46,38 +207,82 @@ body {
     color: #1e40af;
 }
 
+.summary-einnahmen {
+    background: linear-gradient(135deg, #d1fae5, #6ee7b7);
+    color: #064e3b;
+}
+
+[data-theme="dark"] .summary-belegt {
+    background: linear-gradient(135deg, #064e3b, #065f46);
+    color: #a7f3d0;
+}
+
+[data-theme="dark"] .summary-zukuenftig {
+    background: linear-gradient(135deg, #78350f, #92400e);
+    color: #fde68a;
+}
+
+[data-theme="dark"] .summary-frei {
+    background: linear-gradient(135deg, #1e3a5f, #1e40af);
+    color: #bfdbfe;
+}
+
+[data-theme="dark"] .summary-einnahmen {
+    background: linear-gradient(135deg, #064e3b, #047857);
+    color: #a7f3d0;
+}
+
+/* 5-column summary row */
+.summary-row-5 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.summary-row-5 > .summary-col {
+    flex: 1 1 0;
+    min-width: 150px;
+}
+
+@media (max-width: 768px) {
+    .summary-row-5 > .summary-col {
+        flex: 1 1 calc(50% - 0.5rem);
+        min-width: 140px;
+    }
+}
+
 /* ── Wohnungs-Sektionen ──────────────────────────── */
 .wohnung-section {
-    background: #fff;
+    background: var(--bg-card);
     border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 2px 8px var(--shadow-sm);
     overflow: hidden;
 }
 
 .wohnung-header {
     padding: 1rem 1.25rem;
-    background: #f8f9fa;
-    border-bottom: 1px solid #e9ecef;
+    background: var(--bg-section);
+    border-bottom: 1px solid var(--border-color);
     cursor: pointer;
     transition: background 0.15s;
 }
 
 .wohnung-header:hover {
-    background: #e9ecef;
+    background: var(--bg-card-alt);
 }
 
 /* ── Einheit-Karten ──────────────────────────────── */
 .einheit-card {
-    background: #fff;
-    border: 1px solid #e9ecef;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
     border-radius: 10px;
-    border-left: 4px solid #dee2e6;
+    border-left: 4px solid var(--border-color);
     overflow: hidden;
     transition: box-shadow 0.15s;
 }
 
 .einheit-card:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 12px var(--shadow-md);
 }
 
 .border-start-belegt {
@@ -97,8 +302,8 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 0.65rem 0.85rem;
-    background: #f8f9fb;
-    border-bottom: 1px solid #f0f0f0;
+    background: var(--bg-card-alt);
+    border-bottom: 1px solid var(--border-light);
 }
 
 .einheit-name {
@@ -106,13 +311,13 @@ body {
     font-size: 0.95rem;
 }
 
-/* ── Mieter-Info Blöcke ──────────────────────────── */
+/* ── Mieter-Info Bloecke ──────────────────────────── */
 .mieter-info {
     padding: 0.6rem 0.85rem;
 }
 
 .mieter-info + .mieter-info {
-    border-top: 1px dashed #e9ecef;
+    border-top: 1px dashed var(--border-color);
 }
 
 .mieter-phase {
@@ -143,26 +348,26 @@ body {
 
 .mieter-details {
     font-size: 0.8rem;
-    color: #6b7280;
+    color: var(--text-secondary);
 }
 
 .mieter-miete {
     font-size: 0.8rem;
-    color: #374151;
+    color: var(--text-primary);
     font-weight: 500;
     margin-top: 0.15rem;
 }
 
 .mietzahlung-info {
     font-weight: 400;
-    color: #6b7280;
+    color: var(--text-secondary);
     font-size: 0.75rem;
 }
 
 /* ── Frei-ab Info ────────────────────────────────── */
 .frei-ab-info {
     padding: 0.6rem 0.85rem;
-    border-top: 1px solid #e9ecef;
+    border-top: 1px solid var(--border-color);
     font-size: 0.95rem;
     font-weight: 700;
     letter-spacing: 0.2px;
@@ -187,16 +392,31 @@ body {
 }
 
 .frei-ab-neutral {
-    background: #f9fafb;
-    color: #6b7280;
+    background: var(--bg-card-alt);
+    color: var(--text-secondary);
 }
 
-/* ── Nächste Miete ─────────────────────────────────── */
+[data-theme="dark"] .frei-ab-dringend {
+    background: #3b1f1f;
+    color: #fca5a5;
+}
+
+[data-theme="dark"] .frei-ab-bald {
+    background: #3b2f1f;
+    color: #fde68a;
+}
+
+[data-theme="dark"] .frei-ab-entspannt {
+    background: #1f3b2a;
+    color: #a7f3d0;
+}
+
+/* ── Naechste Miete ─────────────────────────────────── */
 .naechste-miete {
     padding: 0.35rem 0.85rem;
     font-size: 0.8rem;
     font-weight: 600;
-    border-top: 1px dashed #e9ecef;
+    border-top: 1px dashed var(--border-color);
 }
 
 .naechste-miete-dringend {
@@ -212,7 +432,7 @@ body {
 }
 
 .naechste-miete-normal {
-    color: #374151;
+    color: var(--text-primary);
     background: transparent;
 }
 
@@ -226,12 +446,22 @@ body {
     font-weight: 600 !important;
 }
 
+[data-theme="dark"] .naechste-miete-dringend {
+    color: #fca5a5;
+    background: #3b1f1f;
+}
+
+[data-theme="dark"] .naechste-miete-bald {
+    color: #fde68a;
+    background: #3b2f1f;
+}
+
 /* ── Miete gezahlt? ────────────────────────────────── */
 .miete-gezahlt {
     padding: 0.35rem 0.85rem;
     font-size: 0.8rem;
     font-weight: 600;
-    border-top: 1px dashed #e9ecef;
+    border-top: 1px dashed var(--border-color);
     cursor: pointer;
     user-select: none;
 }
@@ -252,7 +482,7 @@ body {
 }
 
 .miete-gezahlt-offen {
-    color: #6b7280;
+    color: var(--text-secondary);
 }
 
 .miete-gezahlt-neben-faellig {
@@ -268,6 +498,87 @@ body {
 
 .miete-gezahlt-neben-offen {
     cursor: pointer;
+}
+
+[data-theme="dark"] .miete-gezahlt-faellig {
+    color: #fca5a5;
+    background: #3b1f1f;
+}
+
+[data-theme="dark"] .miete-gezahlt-bezahlt {
+    color: #6b7280;
+    background: #2a2f38;
+}
+
+/* ── Kaution Tracking ────────────────────────────────── */
+.kaution-check {
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-top: 1px dashed var(--border-color);
+    cursor: pointer;
+    user-select: none;
+}
+
+.kaution-check:hover {
+    filter: brightness(0.96);
+}
+
+.kaution-faellig {
+    color: #b91c1c;
+    background: #fef2f2;
+    border-top-color: #fca5a5;
+}
+
+.kaution-bald {
+    color: #a16207;
+    background: #fefce8;
+    border-top-color: #fde68a;
+}
+
+.kaution-erhalten {
+    color: #9ca3af;
+    background: #f3f4f6;
+}
+
+.kaution-offen {
+    color: var(--text-secondary);
+}
+
+.kaution-neben-faellig {
+    color: #b91c1c !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+}
+
+.kaution-neben-bald {
+    color: #a16207 !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+}
+
+.kaution-neben-erhalten {
+    color: #9ca3af !important;
+    cursor: pointer;
+}
+
+.kaution-neben-offen {
+    cursor: pointer;
+}
+
+[data-theme="dark"] .kaution-faellig {
+    color: #fca5a5;
+    background: #3b1f1f;
+}
+
+[data-theme="dark"] .kaution-bald {
+    color: #fde68a;
+    background: #3b2f1f;
+}
+
+[data-theme="dark"] .kaution-erhalten {
+    color: #6b7280;
+    background: #2a2f38;
 }
 
 /* ── Mieterwechsel-Banner ────────────────────────── */
@@ -290,10 +601,100 @@ body {
     flex-shrink: 0;
 }
 
-/* ── Nebenräume (Keller, Schuppen) ────────────────── */
+.mieterwechsel-banner .ms-auto {
+    margin-left: auto;
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+[data-theme="dark"] .mieterwechsel-banner {
+    background: #3b1f1f;
+    color: #fca5a5;
+    border-color: #7f1d1d;
+}
+
+/* ── Mietvertragsdauer-Anzeige ───────────────────── */
+.vertragsdauer {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    margin-left: 0.4rem;
+}
+
+.vertragsdauer-rot {
+    color: #b91c1c;
+    background: #fef2f2;
+}
+
+.vertragsdauer-gelb {
+    color: #a16207;
+    background: #fefce8;
+}
+
+.vertragsdauer-gruen {
+    color: #15803d;
+    background: #f0fdf4;
+}
+
+[data-theme="dark"] .vertragsdauer-rot {
+    color: #fca5a5;
+    background: #3b1f1f;
+}
+
+[data-theme="dark"] .vertragsdauer-gelb {
+    color: #fde68a;
+    background: #3b2f1f;
+}
+
+[data-theme="dark"] .vertragsdauer-gruen {
+    color: #a7f3d0;
+    background: #1f3b2a;
+}
+
+/* ── Leerstand-Anzeige ───────────────────────────── */
+.leerstand-info {
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-top: 1px dashed var(--border-color);
+}
+
+.leerstand-rot {
+    color: #b91c1c;
+    background: #fef2f2;
+}
+
+.leerstand-gelb {
+    color: #a16207;
+    background: #fefce8;
+}
+
+.leerstand-gruen {
+    color: #15803d;
+    background: #f0fdf4;
+}
+
+[data-theme="dark"] .leerstand-rot {
+    color: #fca5a5;
+    background: #3b1f1f;
+}
+
+[data-theme="dark"] .leerstand-gelb {
+    color: #fde68a;
+    background: #3b2f1f;
+}
+
+[data-theme="dark"] .leerstand-gruen {
+    color: #a7f3d0;
+    background: #1f3b2a;
+}
+
+/* ── Nebenraeume (Keller, Schuppen) ────────────────── */
 .nebenraum-section {
-    border-top: 1px solid #e9ecef;
-    background: #fafbfc;
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-nebenraum);
 }
 
 .nebenraum-header {
@@ -302,12 +703,12 @@ body {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: #6b7280;
+    color: var(--text-secondary);
 }
 
 .nebenraum-card {
-    background: #fff;
-    border: 1px solid #e9ecef;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 0.5rem 0.75rem;
     border-left: 3px solid #9ca3af;
@@ -324,7 +725,7 @@ body {
 
 .nebenraum-detail {
     font-size: 0.78rem;
-    color: #6b7280;
+    color: var(--text-secondary);
     margin-top: 0.15rem;
 }
 
@@ -353,10 +754,10 @@ body {
     font-weight: 500;
 }
 
-/* ── Zukünftiger Mieter Button ───────────────────── */
+/* ── Zukuenftiger Mieter Button ───────────────────── */
 .card-footer-action {
     padding: 0.4rem 0.5rem;
-    border-top: 1px solid #f0f0f0;
+    border-top: 1px solid var(--border-light);
     margin-top: 0.3rem;
 }
 
@@ -385,24 +786,33 @@ body {
 
 /* ── Tabellen ─────────────────────────────────────── */
 .table-container {
-    background: #fff;
+    background: var(--bg-card);
     border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 8px var(--shadow-md);
     padding: 1.5rem;
 }
 
 .table th {
-    background-color: #f0f2f5;
+    background-color: var(--table-header-bg);
     font-weight: 600;
     font-size: 0.85rem;
     text-transform: uppercase;
     letter-spacing: 0.3px;
-    color: #495057;
-    border-bottom: 2px solid #dee2e6;
+    color: var(--table-header-color);
+    border-bottom: 2px solid var(--border-color);
 }
 
 .table td {
     vertical-align: middle;
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .table {
+    --bs-table-bg: var(--bg-card);
+    --bs-table-striped-bg: var(--bg-card-alt);
+    --bs-table-hover-bg: var(--bg-card-alt);
+    --bs-table-border-color: var(--border-color);
+    color: var(--text-primary);
 }
 
 /* ── Navbar ──────────────────────────────────────── */
@@ -422,13 +832,156 @@ body {
     margin-bottom: 1rem;
 }
 
-/* ── Verfügbarkeits-View ─────────────────────────── */
+/* ── Verfuegbarkeits-View ─────────────────────────── */
 .filter-bar {
-    background: #fff;
+    background: var(--filter-bar-bg);
     border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 8px var(--shadow-md);
     padding: 1rem 1.5rem;
     margin-bottom: 1.5rem;
+}
+
+/* ── Dashboard Filter Bar ─────────────────────────── */
+.dashboard-filter-bar {
+    background: var(--filter-bar-bg);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px var(--shadow-sm);
+    padding: 0.75rem 1.25rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.filter-group {
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.filter-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-right: 0.25rem;
+    white-space: nowrap;
+}
+
+.btn-filter {
+    font-size: 0.78rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 20px;
+}
+
+.btn-filter.active {
+    font-weight: 600;
+}
+
+.sort-select {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.6rem;
+    max-width: 180px;
+    border-radius: 8px;
+}
+
+/* ── Notizen-Feld ─────────────────────────────────── */
+.notiz-icon {
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    transition: color 0.15s;
+    margin-left: 0.4rem;
+}
+
+.notiz-icon:hover {
+    color: var(--text-primary);
+}
+
+.notiz-icon.has-note {
+    color: #f59e0b;
+}
+
+[data-theme="dark"] .notiz-icon.has-note {
+    color: #fbbf24;
+}
+
+.notiz-container {
+    padding: 0.5rem 0.85rem;
+    border-top: 1px dashed var(--border-color);
+    display: none;
+}
+
+.notiz-container.show {
+    display: block;
+}
+
+.notiz-textarea {
+    width: 100%;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.4rem;
+    font-size: 0.8rem;
+    resize: vertical;
+    min-height: 50px;
+    max-height: 150px;
+    background: var(--input-bg);
+    color: var(--input-color);
+}
+
+.notiz-textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+}
+
+/* Nebenraum notiz icon */
+.nebenraum-notiz-icon {
+    cursor: pointer;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-left: 0.3rem;
+}
+
+.nebenraum-notiz-icon:hover {
+    color: var(--text-primary);
+}
+
+.nebenraum-notiz-icon.has-note {
+    color: #f59e0b;
+}
+
+.nebenraum-notiz-container {
+    margin-top: 0.35rem;
+    display: none;
+}
+
+.nebenraum-notiz-container.show {
+    display: block;
+}
+
+/* ── Dark Mode Toggle ─────────────────────────────── */
+.dark-mode-toggle {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    cursor: pointer;
+    padding: 0.3rem 0.55rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+.dark-mode-toggle:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+/* ── Export Button ─────────────────────────────────── */
+.export-dropdown .dropdown-toggle::after {
+    margin-left: 0.35rem;
 }
 
 /* ── Responsive ──────────────────────────────────── */
@@ -445,4 +998,77 @@ body {
     .wohnung-header h5 {
         font-size: 1rem;
     }
+
+    .dashboard-filter-bar {
+        padding: 0.5rem 0.75rem;
+    }
+}
+
+/* ── Print Styles ─────────────────────────────────── */
+@media print {
+    /* Hide non-essential UI */
+    .navbar,
+    .dashboard-filter-bar,
+    .card-footer-action,
+    .card-actions,
+    .btn-card-action,
+    .btn,
+    .toast-container,
+    .modal,
+    .dark-mode-toggle,
+    .export-dropdown,
+    .notiz-icon,
+    .notiz-container,
+    .nebenraum-notiz-icon,
+    .nebenraum-notiz-container {
+        display: none !important;
+    }
+
+    body {
+        background: #fff !important;
+        color: #000 !important;
+        font-size: 11pt;
+    }
+
+    .container-fluid {
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .wohnung-section {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #ccc;
+        margin-bottom: 1rem !important;
+    }
+
+    .einheit-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+    }
+
+    .summary-card {
+        box-shadow: none !important;
+        border: 1px solid #ccc;
+    }
+
+    .nebenraum-card {
+        box-shadow: none !important;
+        border: 1px solid #ccc;
+    }
+
+    /* Print header */
+    .print-header {
+        display: block !important;
+        text-align: center;
+        font-size: 18pt;
+        font-weight: bold;
+        margin-bottom: 1rem;
+        padding: 0.5rem 0;
+        border-bottom: 2px solid #000;
+    }
+}
+
+.print-header {
+    display: none;
 }
